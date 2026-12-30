@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pembuat RAB PWNI 2027</title>
+<script>
+/* ===== PENGATURAN: tempel alamat Web app dari Apps Script di antara tanda kutip ===== */
+const URL_PENERIMA = 'https://script.google.com/macros/s/AKfycbzl4ETvRhzIGM6TmDSjnX4hn3KiAKe24V_OIR-A9C7qvATOfwrRCubUMtrPLnAP3Kbq/exec';
+/* ==================================================================================== */
+</script>
+<style>
+:root{--bg:#e7e4df;--ink:#161616;--panel:#fff;--line:#cfcac2;--mute:#5f5a53;--brick:#b93019;--soft:#f5f2ee;--warn:#b3261e;--ok:#1e6b3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+[hidden]{display:none!important}
+h1{margin:0;font-size:24px;line-height:1.2}h2{margin:0 0 12px;font-size:18px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:42px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer}
+button.utama{background:var(--brick);border-color:var(--brick);color:#fff;font-weight:700}
+button.teks{border:0;background:none;color:var(--brick);padding:6px 8px;text-decoration:underline}
+button:disabled{opacity:.55;cursor:not-allowed}
+input,select,textarea{width:100%;font-size:16px;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+input[type=checkbox]{width:18px;min-height:18px}
+:is(button,input,select,textarea):focus-visible{outline:3px solid var(--brick);outline-offset:1px}
+[aria-invalid=true]{border-color:var(--warn);border-width:2px}
+label{display:block;font-size:14px}label>span{display:block;margin-bottom:4px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+#masuk{min-height:100vh;display:grid;place-items:center;padding:16px}
+#masuk form{width:min(420px,100%);border-top:4px solid var(--brick);margin:0}
+#masuk p{color:var(--mute);margin:6px 0 18px;font-size:15px}
+.cek{display:flex;gap:8px;align-items:center;margin:12px 0 18px;color:var(--mute)}
+.pesan{color:var(--warn);font-size:15px;margin:10px 0 0;min-height:1px;white-space:pre-line}
+.lebar{max-width:1180px;margin:0 auto;padding:20px 16px 120px}
+.kepala{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.kisi{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.k3{grid-column:span 3}.k4{grid-column:span 4}.k5{grid-column:span 5}.k8{grid-column:span 8}.k12{grid-column:span 12}
+.blok{border-left:4px solid var(--brick)}
+.blokatas{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.baris{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(220px,2.4fr) repeat(3,minmax(116px,1fr)) minmax(120px,1.1fr) minmax(120px,1.1fr) 44px;gap:10px;align-items:end}
+.vs{display:grid;grid-template-columns:1fr 1.15fr;gap:4px}
+.jml{text-align:right;padding-bottom:9px;font-variant-numeric:tabular-nums}
+.jml small{display:block;color:var(--mute);font-size:13px}
+.baris button{padding:0;width:42px}
+.kaki{position:fixed;inset:auto 0 0;background:var(--panel);border-top:1px solid var(--line);padding:12px 16px}
+.kaki>div{max-width:1148px;margin:auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.total{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.aksi{display:flex;gap:8px;flex-wrap:wrap}
+#berhasil{border-top:4px solid var(--ok)}
+#berhasil strong{font-size:34px;display:block;line-height:1.2;margin:4px 0}
+.cat{color:var(--mute);font-size:14px;margin:0}
+#cetak{display:none}
+@media(max-width:900px){.k3,.k4,.k5,.k8{grid-column:span 12}.baris{grid-template-columns:1fr 1fr}.baris>.ur{grid-column:1/-1}.baris>.jml{text-align:left}}
+@media print{
+ @page{size:A4 landscape;margin:12mm}
+ body{background:#fff;font:9.5pt/1.3 Arial,sans-serif}
+ #masuk,#aplikasi{display:none!important}#cetak{display:block}
+ #cetak h1{text-align:center;font-size:13pt}#cetak .thn{text-align:center;font-weight:700;margin:2px 0 10px}
+ .kop{border-collapse:collapse;margin-bottom:10px}.kop td{padding:1px 6px 1px 0;vertical-align:top}.kop td:first-child{width:38mm}
+ .tb{width:100%;border-collapse:collapse}.tb th,.tb td{border:.6pt solid #000;padding:2.5px 4px;vertical-align:top}
+ .tb th{background:#e8e8e8;text-align:center;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .tb thead{display:table-header-group}.tb tr{break-inside:avoid}
+ .tb .gr td{background:#f3f3f3;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .r{text-align:right;white-space:nowrap}.c{text-align:center}
+ .ttd{display:flex;justify-content:space-between;margin-top:18px;break-inside:avoid}.ttd div{width:75mm}.ttd .jarak{height:20mm}
+}
+</style>
+</head>
+<body>
+
+<main id="masuk">
+  <form class="panel" id="formMasuk" autocomplete="off">
+    <h1>Pembuat RAB 2027</h1>
+    <p>Dit. PWNI. Khusus pegawai satker, masukkan kata sandi untuk membuka.</p>
+    <label for="sandi"><span>Kata sandi</span></label>
+    <input type="password" id="sandi" required autocomplete="off">
+    <label class="cek"><input type="checkbox" id="ingat"> Ingat di browser ini</label>
+    <button class="utama" id="tMasuk" style="width:100%">Buka aplikasi</button>
+    <div class="pesan" id="galatMasuk" role="alert"></div>
+  </form>
+</main>
+
+<div id="aplikasi" hidden>
+  <div class="lebar">
+    <div class="kepala"><div><h1>Pembuat RAB 2027</h1><p class="cat">Direktorat Pelindungan WNI, T.A. 2027</p></div>
+      <button type="button" id="tKeluar">Keluar</button></div>
+
+    <section class="panel" id="berhasil" hidden aria-live="polite">
+      <span>RAB tersimpan di kartu kendali dengan nomor</span><strong id="noRab"></strong>
+      <p>Status: Diajukan. SPBy baru bisa dibuat setelah RAB ini disetujui.</p>
+      <div class="aksi"><button type="button" class="utama" id="tCetak2">Cetak RAB</button>
+        <button type="button" id="tSalin">Salin menjadi RAB baru</button><button type="button" id="tBaru">Buat RAB kosong</button></div>
+    </section>
+
+    <fieldset id="isian" style="border:0;padding:0;margin:0;min-width:0">
+      <section class="panel"><h2>Data RAB</h2><div class="kisi">
+        <label class="k3"><span>Tanggal RAB</span><input type="date" data-k="tgl"></label>
+        <label class="k4"><span>Fungsi / Subdit</span><input data-k="fungsi" maxlength="100"></label>
+        <label class="k5"><span>Nama pembuat RAB</span><input data-k="pembuat" maxlength="100"></label>
+        <label class="k8"><span>Nama kegiatan</span><input data-k="kegiatan" maxlength="500"></label>
+        <label class="k4"><span>Waktu dan tempat</span><input data-k="tempat" maxlength="300"></label>
+        <label class="k4"><span>Mekanisme (boleh dikosongkan)</span><select data-k="mekanisme"><option value="">Belum ditentukan</option><option>GUP</option><option>TUP</option><option>LS</option></select></label>
+        <label class="k8"><span>Keterangan (boleh dikosongkan)</span><input data-k="ket" maxlength="500"></label>
+      </div></section>
+      <div id="blok"></div>
+      <button type="button" id="tBlok">+ Tambah akun</button>
+    </fieldset>
+  </div>
+  <div class="kaki"><div>
+    <div><span class="cat">Jumlah RAB</span><div class="total" id="total">Rp0</div></div>
+    <div class="pesan" id="galat" role="alert" style="margin:0;flex:1 1 260px"></div>
+    <div class="aksi"><button type="button" id="tCetak">Cetak draf</button><button type="button" class="utama" id="tSimpan">Simpan dan beri nomor</button></div>
+  </div></div>
+</div>
+
+<div id="cetak"></div>
+<datalist id="dlSat"></datalist>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp = n => Number(n || 0).toLocaleString('id-ID', {maximumFractionDigits: 0});
+const vl = n => Number(n || 0).toLocaleString('id-ID', {maximumFractionDigits: 2});
+const K_SANDI = 'rab2027-sandi', K_DRAF = 'rab2027-draf';
+const simpanLokal = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+const bacaLokal = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+/* satuan: [inisial gabungan, bentuk tunggal] */
+const SAT = {org:['O','ORG'],hr:['H','HR'],mlm:['H','MLM'],kl:['K','KALI'],keg:['K','KEG'],jam:['J','JAM'],bln:['B','BLN'],thn:['T','THN'],pkt:['P','PKT'],unit:['U','UNIT'],dok:['D','DOK'],lbr:['L','LBR'],bh:['B','BH'],eks:['E','EKS'],set:['S','SET'],rim:['R','RIM'],ls:['LS','LS']};
+$('dlSat').innerHTML = Object.keys(SAT).map(s => `<option value="${s}">`).join('');
+const KRO = {
+  QAA: ['6028.QAA Pelayanan Publik kepada masyarakat', '6028.QAA.001 Pelayanan dan Pelindungan WNI di Luar Negeri'],
+  PEA: ['6028.PEA Koordinasi', '6028.PEA.001 Koordinasi dan Kerja Sama Pelayanan dan Pelindungan WNI']
+};
+
+let sandi = '', struktur = [], rab, mengirim = false;
+
+const hariIni = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const idBaru = () => 'r' + Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
+const barisBaru = () => ({uraian:'', v1:'', s1:'org', v2:'', s2:'', v3:'', s3:'', harga:''});
+const blokBaru = () => ({kro:'', sub:'', akun:'', kode:'', baris:[barisBaru()]});
+const rabBaru = () => ({id:idBaru(), no:'', tgl:hariIni(), fungsi:'', pembuat:'', kegiatan:'', tempat:'', mekanisme:'', ket:'', blok:[blokBaru()]});
+
+/* ---------- angka ---------- */
+function bacaVol(t) { t = String(t).trim().replace(',', '.'); return t === '' ? '' : (/^\d+(\.\d+)?$/.test(t) ? Number(t) : NaN); }
+function bacaHarga(t) {
+  t = String(t).replace(/rp|\s/gi, '');
+  if (t === '') return '';
+  t = t.replace(/[.,]\d{1,2}$/, '');            // buang sen: 25.000,00 -> 25.000
+  return /^\d{1,3}([.,]\d{3})+$|^\d+$/.test(t) ? Number(t.replace(/[.,]/g, '')) : NaN;
+}
+const volume = b => { const a = bacaVol(b.v1); if (a === '' || isNaN(a)) return 0; const f = x => { const n = bacaVol(x); return n === '' ? 1 : (n || 0); }; return a * f(b.v2) * f(b.v3); };
+const jumlah = b => { const h = bacaHarga(b.harga); return h ? volume(b) * h : 0; };
+const jmlBlok = k => k.baris.reduce((t, b) => t + jumlah(b), 0);
+const jmlRab = () => rab.blok.reduce((t, k) => t + jmlBlok(k), 0);
+function satuan(b) {
+  if (/uang harian|\buh\b/i.test(b.uraian)) return 'OHK';
+  const s = [b.s1, bacaVol(b.v2) !== '' ? b.s2 : '', bacaVol(b.v3) !== '' ? b.s3 : ''].map(x => String(x || '').trim().toLowerCase()).filter(Boolean);
+  if (!s.length) return '';
+  if (s.length === 1) return (SAT[s[0]] || [, s[0].toUpperCase()])[1];
+  return s.map(x => (SAT[x] || [x[0].toUpperCase()])[0]).join('');
+}
+
+/* ---------- pilihan ---------- */
+const cariSub = k => struktur.find(s => s.kro === k.kro && s.sub === k.sub);
+const cariAkun = k => (cariSub(k)?.akun || []).find(a => a.akun === k.akun);
+const opsi = (daftar, nilai, kosong) => `<option value="">${kosong}</option>` + daftar.map(([v, t]) => `<option value="${esc(v)}"${v === nilai ? ' selected' : ''}>${esc(t)}</option>`).join('');
+
+/* ---------- tampilan ---------- */
+function gambar() {
+  document.querySelectorAll('[data-k]').forEach(e => { e.value = rab[e.dataset.k]; });
+  $('blok').innerHTML = rab.blok.map((k, i) => {
+    const kros = [...new Set(struktur.map(s => s.kro))].map(x => [x, (KRO[x] || [x])[0].replace('6028.', '')]);
+    const subs = struktur.filter(s => s.kro === k.kro).map(s => [s.sub, s.sub + ' ' + s.uraian]);
+    const akuns = (cariSub(k)?.akun || []).map(a => [a.akun, a.akun + ' ' + a.nama]);
+    const a = cariAkun(k), kode = a && a.kode.length > 1 ? a.kode.map(x => [x.kode, x.kode + ' ' + x.uraian]) : null;
+    return `<section class="panel blok" data-i="${i}">
+      <div class="blokatas"><h2 style="margin:0">Akun ${i + 1}</h2>${rab.blok.length > 1 ? '<button type="button" class="teks" data-a="hapusBlok">Hapus akun ini</button>' : ''}</div>
+      <div class="kisi">
+        <label class="k3"><span>KRO</span><select data-b="kro">${opsi(kros, k.kro, 'Pilih KRO')}</select></label>
+        <label class="k5"><span>Sub komponen</span><select data-b="sub"${k.kro ? '' : ' disabled'}>${opsi(subs, k.sub, 'Pilih sub komponen')}</select></label>
+        <label class="k4"><span>Akun</span><select data-b="akun"${k.sub ? '' : ' disabled'}>${opsi(akuns, k.akun, 'Pilih akun')}</select></label>
+        ${kode ? `<label class="k12"><span>Kode detail</span><select data-b="kode">${opsi(kode, k.kode, 'Pilih kode detail')}</select></label>` : ''}
+      </div>
+      <datalist id="dl${i}">${(a?.contoh || []).map(c => `<option value="${esc(c.u)}">`).join('')}</datalist>
+      <div style="margin-top:14px">${k.baris.map((b, j) => barisHtml(k, i, b, j)).join('')}</div>
+      <div class="blokatas" style="margin:0;border-top:1px solid var(--line);padding-top:12px"><button type="button" data-a="tambahBaris">+ Tambah rincian</button><b>Jumlah akun: Rp<span data-jb>${rp(jmlBlok(k))}</span></b></div>
+    </section>`;
+  }).join('');
+  const jadi = !!rab.no;
+  $('isian').disabled = jadi; $('berhasil').hidden = !jadi; $('noRab').textContent = rab.no;
+  $('tSimpan').hidden = jadi; $('tCetak').textContent = jadi ? 'Cetak RAB' : 'Cetak draf';
+  hitung();
+}
+function barisHtml(k, i, b, j) {
+  const vs = n => `<div><label for="v${n}_${i}_${j}"><span>Vol/Sat ${n}</span></label><div class="vs"><input id="v${n}_${i}_${j}" inputmode="decimal" data-r="v${n}" value="${esc(b['v' + n])}"><input list="dlSat" data-r="s${n}" aria-label="Satuan ${n}" maxlength="20" value="${esc(b['s' + n])}"></div></div>`;
+  return `<div class="baris" data-j="${j}"><label class="ur"><span>Uraian keperluan</span><input list="dl${i}" data-r="uraian" maxlength="500" value="${esc(b.uraian)}"></label>
+    ${vs(1)}${vs(2)}${vs(3)}
+    <label><span>Harga satuan (Rp)</span><input inputmode="numeric" data-r="harga" value="${esc(b.harga)}"></label>
+    <div class="jml"><small data-vol></small><b data-jml></b></div>
+    <button type="button" data-a="hapusBaris" aria-label="Hapus rincian ${j + 1}" title="Hapus rincian"${k.baris.length > 1 ? '' : ' disabled'}>&times;</button></div>`;
+}
+function hitung() {
+  document.querySelectorAll('.blok').forEach(e => {
+    const k = rab.blok[+e.dataset.i];
+    e.querySelector('[data-jb]').textContent = rp(jmlBlok(k));
+    e.querySelectorAll('.baris').forEach(r => {
+      const b = k.baris[+r.dataset.j], v = volume(b);
+      r.querySelector('[data-vol]').textContent = v ? vl(v) + ' ' + satuan(b) : '';
+      r.querySelector('[data-jml]').textContent = 'Rp' + rp(jumlah(b));
+    });
+  });
+  $('total').textContent = 'Rp' + rp(jmlRab());
+  simpanLokal(K_DRAF, JSON.stringify(rab));
+}
+
+/* ---------- peristiwa form ---------- */
+document.querySelectorAll('[data-k]').forEach(e => e.addEventListener('input', () => { rab[e.dataset.k] = e.value; e.removeAttribute('aria-invalid'); hitung(); }));
+$('blok').addEventListener('input', ev => {
+  const e = ev.target, blok = e.closest('.blok'); if (!blok) return;
+  e.removeAttribute('aria-invalid');
+  const k = rab.blok[+blok.dataset.i];
+  if (e.dataset.b) {
+    k[e.dataset.b] = e.value;
+    if (e.dataset.b === 'kro') k.sub = k.akun = k.kode = '';
+    if (e.dataset.b === 'sub') k.akun = k.kode = '';
+    if (e.dataset.b === 'akun') k.kode = '';
+    const f = e.dataset.b; gambar();
+    $('blok').querySelector(`.blok[data-i="${blok.dataset.i}"] [data-b="${f}"]`)?.focus();
+    return;
+  }
+  const r = e.closest('.baris'); if (!r) return;
+  const b = k.baris[+r.dataset.j];
+  b[e.dataset.r] = e.value;
+  if (e.dataset.r === 'uraian' && !b.harga) {       // harga mengikuti contoh RKKS bila uraiannya sama
+    const c = (cariAkun(k)?.contoh || []).filter(x => x.u === e.value);
+    if (c.length === 1 && c[0].h) { b.harga = rp(c[0].h); r.querySelector('[data-r=harga]').value = b.harga; }
+  }
+  hitung();
+});
+$('isian').addEventListener('input', () => { $('galat').textContent = ''; });
+$('blok').addEventListener('focusout', ev => {
+  const e = ev.target; if (e.dataset?.r !== 'harga') return;
+  const n = bacaHarga(e.value);
+  if (n !== '' && !isNaN(n)) { e.value = rp(n); rab.blok[+e.closest('.blok').dataset.i].baris[+e.closest('.baris').dataset.j].harga = e.value; hitung(); }
+});
+$('blok').addEventListener('click', ev => {
+  const a = ev.target.dataset?.a; if (!a) return;
+  const i = +ev.target.closest('.blok').dataset.i, k = rab.blok[i];
+  if (a === 'tambahBaris') k.baris.push(barisBaru());
+  if (a === 'hapusBaris') k.baris.splice(+ev.target.closest('.baris').dataset.j, 1);
+  if (a === 'hapusBlok') rab.blok.splice(i, 1);
+  gambar();
+  if (a === 'tambahBaris') $('blok').querySelector(`.blok[data-i="${i}"] .baris:last-child [data-r=uraian]`)?.focus();
+});
+$('tBlok').onclick = () => { const l = rab.blok[rab.blok.length - 1]; rab.blok.push({...blokBaru(), kro: l.kro, sub: l.sub}); gambar(); };
+$('tBaru').onclick = () => { rab = {...rabBaru(), fungsi: rab.fungsi, pembuat: rab.pembuat}; $('galat').textContent = ''; gambar(); scrollTo(0, 0); };
+$('tSalin').onclick = () => { rab = {...rab, id: idBaru(), no: '', tgl: hariIni()}; $('galat').textContent = ''; gambar(); scrollTo(0, 0); };
+
+/* ---------- periksa dan kirim ---------- */
+function periksa() {
+  const salah = []; const tandai = (e, p) => { e?.setAttribute('aria-invalid', 'true'); salah.push([p, e]); };
+  document.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
+  for (const [k, n] of [['tgl', 'Tanggal RAB'], ['fungsi', 'Fungsi / Subdit'], ['pembuat', 'Nama pembuat RAB'], ['kegiatan', 'Nama kegiatan']])
+    if (!String(rab[k]).trim()) tandai(document.querySelector(`[data-k=${k}]`), n + ' belum diisi.');
+  document.querySelectorAll('.blok').forEach((e, i) => {
+    const k = rab.blok[i], q = s => e.querySelector(s), nm = 'Akun ' + (i + 1) + ': ';
+    if (!k.kro || !k.sub || !cariAkun(k)) tandai(q(`[data-b=${!k.kro ? 'kro' : !k.sub ? 'sub' : 'akun'}]`), nm + 'lengkapi KRO, sub komponen, dan akun.');
+    else if (cariAkun(k).kode.length > 1 && !k.kode) tandai(q('[data-b=kode]'), nm + 'pilih kode detail.');
+    e.querySelectorAll('.baris').forEach((r, j) => {
+      const b = k.baris[j], x = s => r.querySelector(`[data-r=${s}]`), ke = nm + 'rincian ' + (j + 1) + ' ';
+      if (!b.uraian.trim()) tandai(x('uraian'), ke + 'belum ada uraiannya.');
+      for (const n of [1, 2, 3]) {
+        const v = bacaVol(b['v' + n]), s = String(b['s' + n]).trim();
+        if (n === 1 && v === '') tandai(x('v1'), ke + 'belum ada volumenya.');
+        else if (v !== '' && !(v > 0)) tandai(x('v' + n), ke + 'volume ' + n + ' harus angka lebih dari 0.');
+        else if (v !== '' && !s) tandai(x('s' + n), ke + 'satuan ' + n + ' belum diisi.');
+        else if (n > 1 && v === '' && s) tandai(x('v' + n), ke + 'volume ' + n + ' belum diisi padahal ada satuannya.');
+      }
+      const h = bacaHarga(b.harga); if (!(h > 0)) tandai(x('harga'), ke + 'harga satuan belum benar.');
+    });
+  });
+  return salah;
+}
+async function kirim(isi) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 60000);
+  try {
+    const r = await fetch(URL_PENERIMA, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(isi), redirect: 'follow', credentials: 'omit', signal: c.signal});
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+$('tSimpan').onclick = async () => {
+  if (mengirim) return;
+  const salah = periksa();
+  if (salah.length) { $('galat').textContent = salah[0][0] + (salah.length > 1 ? `\nMasih ada ${salah.length - 1} isian lain yang perlu dilengkapi.` : ''); salah[0][1]?.focus(); return; }
+  mengirim = true; $('tSimpan').disabled = $('isian').disabled = true; $('tSimpan').textContent = 'Menyimpan...'; $('galat').textContent = '';
+  try {
+    const h = await kirim({aksi: 'simpan', sandi, id: rab.id, rab: {
+      tgl: rab.tgl, fungsi: rab.fungsi, pembuat: rab.pembuat, kegiatan: rab.kegiatan, tempat: rab.tempat, mekanisme: rab.mekanisme, ket: rab.ket,
+      baris: rab.blok.flatMap(k => k.baris.map(b => ({kro: k.kro, sub: k.sub, akun: k.akun, kode: k.kode, uraian: b.uraian,
+        v1: bacaVol(b.v1), s1: b.s1, v2: bacaVol(b.v2), s2: b.s2, v3: bacaVol(b.v3), s3: b.s3, harga: bacaHarga(b.harga)})))}});
+    if (h.ok) { rab.no = h.no; scrollTo(0, 0); }
+    else if (h.kode === 'SANDI') { simpanLokal(K_SANDI, null); $('galat').textContent = 'Kata sandi sudah berubah. Keluar, lalu masuk lagi. Isian RAB tetap tersimpan di browser ini.'; }
+    else $('galat').textContent = h.pesan;
+  } catch (e) {
+    $('galat').textContent = 'Belum ada jawaban dari kartu kendali. Periksa internet, lalu tekan Simpan lagi. RAB tidak akan tercatat dua kali.';
+  } finally { mengirim = false; $('tSimpan').disabled = false; $('tSimpan').textContent = 'Simpan dan beri nomor'; gambar(); }
+};
+
+/* ---------- cetak ---------- */
+function siapkanCetak() {
+  const isi = rab.blok.filter(k => k.akun), satu = f => new Set(isi.map(f)).size === 1;
+  const kro = isi.length && satu(k => k.kro) ? KRO[isi[0].kro] : null, sub = isi.length && satu(k => k.kro + k.sub) ? cariSub(isi[0]) : null;
+  const tgl = rab.tgl ? new Date(rab.tgl + 'T12:00').toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
+  const kop = [['Nomor RAB', rab.no || 'DRAF, belum bernomor'], ['Nama Kegiatan', rab.kegiatan], ['Waktu dan Tempat', rab.tempat], ['Fungsi / Subdit', rab.fungsi],
+    ['Kementerian/Lembaga', '(011) Kementerian Luar Negeri'], ['Unit Organisasi', '(08) Ditjen Protokol dan Konsuler'], ['Satuan Kerja', '(404202) Kantor Pusat Ditjen Protokol dan Konsuler'],
+    ['Program', '011.08.AL Program Pelindungan WNI di Luar Negeri serta Pelayanan Publik'], ['Kegiatan', '6028 Pelayanan dan Pelindungan WNI Pusat'],
+    kro && ['KRO', kro[0]], kro && ['RO', kro[1]], kro && ['Komponen', '005 Dukungan Penyelenggaraan Tugas dan Fungsi Unit'], sub && ['Sub Komponen', sub.sub + ' ' + sub.uraian]].filter(Boolean);
+  const badan = rab.blok.map((k, i) => {
+    const a = cariAkun(k);
+    return `<tr class="gr"><td class="c">${i + 1}</td><td class="c">${esc(k.kro)}</td><td class="c">${esc(k.sub)}</td><td class="c">${esc(k.akun)}</td><td>${esc(a?.nama)}${k.kode ? ' (' + esc(k.kode) + ')' : ''}</td><td></td><td></td><td></td><td></td><td class="r">${rp(jmlBlok(k))}</td><td class="c">RM</td></tr>` +
+      k.baris.map(b => `<tr><td></td><td></td><td></td><td></td><td>${esc(b.uraian)}</td><td>${[1, 2, 3].filter(n => bacaVol(b['v' + n]) !== '').map(n => esc(b['v' + n] + ' ' + b['s' + n])).join(' x ')}</td><td class="r">${vl(volume(b))}</td><td class="c">${esc(satuan(b))}</td><td class="r">${rp(bacaHarga(b.harga) || 0)}</td><td class="r">${rp(jumlah(b))}</td><td></td></tr>`).join('');
+  }).join('');
+  $('cetak').innerHTML = `<h1>RENCANA ANGGARAN BIAYA (RAB)</h1><div class="thn">TAHUN ANGGARAN 2027</div>
+    <table class="kop">${kop.map(([a, b]) => `<tr><td>${a}</td><td>:</td><td>${esc(b)}</td></tr>`).join('')}</table>
+    <table class="tb"><thead><tr><th>No</th><th>KRO</th><th>Sub<br>Komp</th><th>Akun</th><th>Uraian</th><th>Rincian Perhitungan</th><th>Volume</th><th>Satuan</th><th>Harga Satuan (Rp)</th><th>Jumlah Biaya (Rp)</th><th>SD</th></tr></thead>
+    <tbody>${badan}<tr class="gr"><td colspan="9" class="c">JUMLAH</td><td class="r">${rp(jmlRab())}</td><td></td></tr></tbody></table>
+    <div style="margin-top:4px;font-size:8.5pt">SD: RM = Rupiah Murni.</div>
+    <div class="ttd"><div>Mengetahui,<br>Pejabat Pembuat Komitmen,<div class="jarak"></div>(.............................................)<br>NIP. .........................................</div>
+    <div>Jakarta, ${esc(tgl)}<br>Pembuat RAB,<div class="jarak"></div>${esc(rab.pembuat) || '(.............................................)'}<br>NIP. .........................................</div></div>`;
+  document.title = (rab.no || 'Draf RAB') + (rab.kegiatan ? ' ' + rab.kegiatan : '');
+}
+addEventListener('beforeprint', () => rab && siapkanCetak());
+addEventListener('afterprint', () => { document.title = 'Pembuat RAB PWNI 2027'; });
+$('tCetak').onclick = $('tCetak2').onclick = () => { siapkanCetak(); print(); };
+
+/* ---------- masuk ---------- */
+async function masuk(kata, otomatis) {
+  const t = $('tMasuk'), g = $('galatMasuk');
+  if (!/^https:\/\//.test(URL_PENERIMA)) { g.textContent = 'Alamat penerima belum dipasang. Pengelola perlu mengisi URL_PENERIMA di index.html.'; return; }
+  t.disabled = true; t.textContent = 'Membuka...'; g.textContent = '';
+  try {
+    const h = await kirim({aksi: 'masuk', sandi: kata});
+    if (!h.ok) { if (h.kode === 'SANDI') simpanLokal(K_SANDI, null); g.textContent = h.pesan; return; }
+    sandi = kata; struktur = h.struktur;
+    if (!otomatis) simpanLokal(K_SANDI, $('ingat').checked ? kata : null);
+    let d = null; try { d = JSON.parse(bacaLokal(K_DRAF)); } catch (e) {}
+    rab = d && Array.isArray(d.blok) && d.blok.length ? {...rabBaru(), ...d} : rabBaru();
+    $('masuk').hidden = true; $('aplikasi').hidden = false; $('sandi').value = ''; gambar();
+  } catch (e) { g.textContent = 'Kartu kendali tidak bisa dihubungi. Periksa internet, lalu coba lagi.'; }
+  finally { t.disabled = false; t.textContent = 'Buka aplikasi'; }
+}
+$('formMasuk').onsubmit = e => { e.preventDefault(); masuk($('sandi').value); };
+$('tKeluar').onclick = () => { simpanLokal(K_SANDI, null); sandi = ''; $('aplikasi').hidden = true; $('masuk').hidden = false; $('sandi').focus(); };
+const tersimpan = bacaLokal(K_SANDI); if (tersimpan) masuk(tersimpan, true);
+})();
+</script>
+</body>
+</html>
